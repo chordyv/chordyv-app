@@ -152,11 +152,13 @@ export function initBilling() {
         }
       });
       window.google.accounts.id.renderButton(btnEl, {
-        theme: 'filled_blue',
-        size: 'large',
-        width: 240,
-        text: 'signin_with'
-      });
+  theme: 'filled_black', // atau 'outline' kalau mau lebih clean
+  size: 'large',
+  shape: 'pill',         // bikin ujungnya membulat kayak tombol Upgrade to Pro
+  width: 280,            // biar pas selebar drawer
+  text: 'continue_with', // atau 'signin_with'
+  logo_alignment: 'center'
+});
       updateAuthUI();
     };
 
@@ -164,7 +166,7 @@ export function initBilling() {
   };
 
   initGoogleAuth();
-  
+
   window.addEventListener('cv:open-checkout', handleCheckout);
   window.addEventListener('cv:billing-changed', syncBillingUI);
   syncBillingUI();
