@@ -1,0 +1,52 @@
+:root {
+  --bg: #0b1324;
+  --fg: #f8fafc;
+  --card: #0f172a;
+  --surface: #1e293b;
+  --muted: #94a3b8;
+  --border: #1e3a5f;
+  --accent: #38bdf8;
+  --accent-deep: #0284c7;
+  --accent-fg: #ffffff;
+  --chip: #060c18;
+  --radius: 14px;
+  --font-perf: 28px;
+}
+
+body:not(.theme-navy) {
+  --bg: #f1f5f9;
+  --fg: #0f172a;
+  --card: #ffffff;
+  --surface: #f8fafc;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --accent: #0284c7;
+  --accent-deep: #0369a1;
+  --chip: #f1f5f9;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  margin: 0;
+  overscroll-behavior: none;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15px/1.5 'Poppins', system-ui, -apple-system, sans-serif;
+}
+
+.wrap { max-width: 980px; margin: 16px auto; padding: 0 16px 96px; }
+.view { display: none; }
+.view.active { display: block; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.grow { flex: 1; }
+.hidden { display: none !important; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}

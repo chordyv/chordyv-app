@@ -1,0 +1,294 @@
+/* ==================== 3D CONSOLE DECK (EDITOR HEADER) ==================== */
+.ed-toolbar-perf {
+  background: linear-gradient(180deg, #102a5c 0%, #0d1e3d 100%);
+  border: 1px solid #1e3a5f;
+  border-bottom: 3px solid #060c18;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  padding: 16px;
+  border-radius: 18px 18px 0 0;
+  color: #f8fafc;
+}
+
+.ed-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .ed-grid {
+    grid-template-columns: 2fr 105px 1.6fr;
+    align-items: end;
+  }
+}
+
+.ed-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+  color: #38bdf8;
+  text-transform: uppercase;
+}
+
+/* Input Judul & Tombol Key Recessed Slot */
+#ed_title,
+.ed-btn-perf {
+  width: 100%;
+  height: 40px;
+  border-radius: 999px;
+  background: #060c18;
+  border: 1px solid #1e3a5f;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+  color: #f8fafc;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 0 16px;
+  outline: none;
+}
+
+#ed_title:focus {
+  border-color: #38bdf8;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8), 0 0 0 2px rgba(56, 189, 248, 0.25);
+}
+
+.ed-btn-perf {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+}
+
+/* Preset Beat 3D Slot */
+.ed-beat-row-perf {
+  display: flex;
+  gap: 4px;
+  background: #060c18;
+  border: 1px solid #1e3a5f;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.8);
+  padding: 4px;
+  border-radius: 999px;
+}
+
+.preset-beat {
+  flex: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #94a3b8;
+  font-weight: 700;
+  font-size: 12.5px;
+  padding: 6px 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.preset-beat.is-selected {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  border-color: #7dd3fc;
+  border-bottom: 2px solid #075985;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(2, 132, 199, 0.55);
+}
+
+/* ==================== TOOLBAR SIMBOL & CHORD MODE ==================== */
+.ed-toolbar-tools {
+  background: var(--card);
+  padding: 12px 14px;
+  border-radius: 0 0 18px 18px;
+  border: 1px solid var(--border);
+  border-top: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.ed-tools-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.ed-note-row,
+.ed-shortcut-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ed-tool-btn {
+  min-width: 40px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-bottom: 3px solid #020617;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: transform 0.08s ease;
+}
+
+body:not(.theme-navy) .ed-tool-btn {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-bottom: 3px solid #94a3b8;
+}
+
+.ed-tool-btn:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+.ed-chord-mode-btn {
+  height: 38px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #334155 0%, #1e293b 100%);
+  color: #f8fafc;
+  border: 1px solid #475569;
+  border-bottom: 3px solid #020617;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  margin-left: auto;
+}
+
+.ed-chord-mode-btn.is-active,
+.ed-chord-mode-btn.active {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  border-color: #7dd3fc;
+  border-bottom: 3px solid #075985;
+  color: #fff;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+}
+
+/* ==================== TEXTAREA EDITOR ==================== */
+#ed_content {
+  width: 100%;
+  min-height: 52dvh;
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  font: 15px/1.65 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.14);
+  outline: none;
+}
+
+#ed_content:focus {
+  border-color: #38bdf8;
+}
+
+/* ==================== TOMBOL BAWAH (SAVE, LIBRARY, OPEN, NORMALIZE) ==================== */
+.ed-container .seg.tight {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ed-container .btn,
+.ed-container .btn-normalize {
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 13.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.08s ease;
+}
+
+.ed-container .btn.primary {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  color: #fff;
+  border: 1px solid #7dd3fc;
+  border-bottom: 3px solid #075985;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+}
+
+.ed-container .btn.ghost {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-bottom: 3px solid #020617;
+}
+
+body:not(.theme-navy) .ed-container .btn.ghost {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-bottom: 3px solid #94a3b8;
+}
+
+.ed-container .btn-normalize {
+  background: linear-gradient(180deg, #102a5c 0%, #0d1e3d 100%);
+  color: #38bdf8;
+  border: 1px solid #1e3a5f;
+  border-bottom: 3px solid #060c18;
+}
+
+.ed-container .btn:active,
+.ed-container .btn-normalize:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+/* ==================== VIRTUAL CHORD KEYBOARD ==================== */
+#cv_keyboard {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: rgba(9, 14, 26, 0.97);
+  backdrop-filter: blur(16px);
+  padding: 12px 8px 22px;
+  display: none;
+  z-index: 9999;
+  border-top: 2px solid #1e3a5f;
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.65);
+}
+
+.vk-row {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 6px;
+}
+
+#cv_keyboard button {
+  flex: 1;
+  max-width: 58px;
+  height: 40px;
+  border-radius: 9px;
+  border: 1px solid #334155;
+  border-bottom: 3px solid #020617;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#cv_keyboard .labels-row button {
+  max-width: 76px;
+  color: #38bdf8;
+  border-color: #1e3a5f;
+}
+
+#cv_keyboard button[data-act="close"] {
+  background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%);
+  border-color: #dc2626;
+}
+
+#cv_keyboard button:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}

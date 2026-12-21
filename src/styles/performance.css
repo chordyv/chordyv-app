@@ -1,0 +1,100 @@
+#perf_toolbar {
+  position: sticky;
+  top: 8px;
+  z-index: 10;
+  background: linear-gradient(180deg, #1e3a8a 0%, #0369a1 50%, #0284c7 100%);
+  color: #fff;
+  border-radius: 16px;
+  padding: 10px 12px;
+}
+#perf_row_top, #perf_row_bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+#perf_row_bottom { margin-top: 8px; }
+.perf_nav, .perf_controls { display: flex; gap: 8px; flex-wrap: wrap; }
+
+#perf_toolbar .seg {
+  display: inline-flex;
+  background: #060c18;
+  padding: 3px;
+  border-radius: 10px;
+  border: 1px solid #1e3a5f;
+}
+#perf_toolbar .btn {
+  background: transparent;
+  border: none;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+#perf_full { background: #fff !important; color: #0369a1 !important; }
+
+#perf_area {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  line-height: 2.1;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: var(--font-perf, 28px);
+  min-height: 75vh;
+}
+#perf_area .teks-line, #perf_area .teks { color: #f43f5e; font-weight: 600; }
+#perf_area .chord, #perf_area .bar, #perf_area .melodi { color: var(--fg); font-weight: 700; }
+
+body.onlyText #perf_toolbar, body.onlyText #perf_meta { display: none; }
+#perf_exitImm {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 9999;
+  display: none;
+  background: #0f172a;
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  padding: 8px 14px;
+  border-radius: 10px;
+}
+body.onlyText #perf_exitImm { display: inline-flex; }
+
+/* Kontainer utama tetap mendatar (row) */
+#perf_toolbar .perf_nav,
+#perf_toolbar .perf_controls {
+  display: flex;
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Yang column cuma masing-masing label + kontrolnya saja */
+#perf_toolbar .perf_controls > div,
+#perf_toolbar .perf_nav > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Teks labelnya dibikin center & selebar kontrolnya */
+#perf_toolbar label,
+#perf_toolbar .perf-label,
+#perf_toolbar .seg-label {
+  width: 100%;
+  text-align: center;
+}
+/* Rapatkan sedikit jarak antar grup di desktop biar semua muat 1 baris */
+@media (min-width: 900px) {
+  #perf_toolbar .perf_controls {
+    flex-wrap: nowrap !important;
+    gap: 8px !important;
+  }
+
+  #perf_toolbar .perf_controls .btn {
+    padding: 6px 8px;
+  }
+}

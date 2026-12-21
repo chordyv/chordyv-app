@@ -1,0 +1,634 @@
+#lib_search {
+  width: 100%;
+  height: 40px;
+  border-radius: 999px;
+  padding: 0 16px;
+  background: var(--chip);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  outline: none;
+}
+
+#libraryView .btn,
+#libraryView .actions button,
+#libraryView .icon-label {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 12.5px;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-bottom: 2px solid #020617;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+body:not(.theme-navy) #libraryView .btn,
+body:not(.theme-navy) #libraryView .actions button,
+body:not(.theme-navy) #libraryView .icon-label {
+  background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  border-bottom: 2px solid #94a3b8;
+}
+
+#libraryView select {
+  background: transparent;
+  border: none;
+  color: var(--accent);
+  font-weight: 700;
+  outline: none;
+}
+
+.table-wrap {
+  max-height: 54vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+.lib-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.lib-table thead tr,
+.lib-table tbody tr {
+  display: grid;
+  grid-template-columns: 40% 20% 20% 20%;
+}
+
+.lib-table thead tr {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.22) 0%,
+    rgba(14, 165, 233, 0.10) 50%,
+    rgba(212, 175, 55, 0.22) 100%
+  );
+  border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+}
+
+.lib-table thead th {
+  background: transparent;
+  border-bottom: none;
+  color: #f8fafc;
+  padding: 12px 8px;
+  text-align: center;
+}
+
+.lib-table tbody td {
+  padding: 11px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  text-align: center;
+}
+
+.lib-table tbody tr.active {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.22) 0%,
+    rgba(212, 175, 55, 0.16) 100%
+  );
+  color: #fff;
+}
+
+/* FAB Menu */
+/* FAB Menu — Mobile Legends Skill Arc */
+.cv-fab {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  color: #fff;
+  border: 1px solid #7dd3fc;
+  border-bottom: 4px solid #0c4a6e;
+  box-shadow: 0 8px 20px rgba(2, 132, 199, 0.5);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 999;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cv-fab::before {
+  content: '+';
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.libfab-wrap.open .cv-fab {
+  transform: rotate(45deg);
+  background: linear-gradient(180deg, #f43f5e 0%, #be123c 100%);
+  border-color: #fda4af;
+  border-bottom-color: #881337;
+}
+
+.libfab-dim {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 23, 0.65);
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 950;
+}
+
+.libfab-dim.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.libfab-skill {
+  position: fixed;
+  right: 25px;
+  bottom: 27px;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #102a5c 0%, #090e1a 100%);
+  color: #38bdf8;
+  border: 1px solid #38bdf8;
+  border-bottom: 3px solid #020617;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55), 0 0 12px rgba(56, 189, 248, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  opacity: 0;
+  pointer-events: none;
+  cursor: pointer;
+  transform: translate(0, 0) scale(0.4);
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+  z-index: 998;
+}
+
+.libfab-wrap.open .libfab-skill {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Formasi Kipas (Arc) Anti-Tabrakan */
+.libfab-wrap.open .libfab-editor {
+  transform: translate(-8px, -116px) scale(1);
+  transition-delay: 0.02s;
+}
+
+.libfab-wrap.open .libfab-normalize {
+  transform: translate(-84px, -62px) scale(1);
+  transition-delay: 0.06s;
+}
+
+.libfab-wrap.open .libfab-vocal {
+  transform: translate(-112px, -8px) scale(1);
+  transition-delay: 0.1s;
+}
+
+.libfab-label {
+  position: absolute;
+  right: 54px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #060c18;
+  color: #f8fafc;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  border: 1px solid #1e3a5f;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+/* ==================== LIBRARY DESKTOP 2-COLUMN LAYOUT ==================== */
+.lib-sidebar {
+  display: none;
+}
+
+.lib-actionbar {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.lib-action-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 900px) {
+  #libraryView {
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .lib-shell {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .lib-sidebar {
+    display: block;
+    position: sticky;
+    top: 76px;
+  }
+
+  .lib-mobile-only,
+  .libfab-wrap,
+  .libfab-dim {
+    display: none !important;
+  }
+
+  .lib-side-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    opacity: 0.65;
+  }
+
+  .lib-side-head {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .lib-side-mini-actions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .lib-side-mini-actions .btn.tiny {
+    width: 100%;
+    padding: 0 6px;
+    height: 28px;
+    font-size: 11.5px;
+    white-space: nowrap;
+  }
+
+  .lib-create-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .lib-create-btn {
+    width: 100%;
+    justify-content: flex-start;
+    gap: 10px;
+    height: 40px;
+    padding: 0 14px;
+    font-weight: 700;
+  }
+
+  .lib-folder-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-height: 52vh;
+    overflow-y: auto;
+  }
+
+  .lib-folder-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 9px 12px;
+    border-radius: 10px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: inherit;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: left;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+
+  .lib-folder-item:hover {
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  .lib-folder-item.active {
+  background: linear-gradient(
+    90deg,
+    rgba(56, 189, 248, 0.18) 0%,
+    rgba(212, 175, 55, 0.14) 100%
+  );
+  border-color: rgba(212, 175, 55, 0.35);
+  color: #f8fafc;
+  font-weight: 700;
+}
+
+  .lib-folder-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+  }
+
+  .lib-topbar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .lib-table-card .table-wrap {
+    min-height: 420px;
+  }
+
+  .lib-table th,
+  .lib-table td {
+    padding: 12px 14px;
+  }
+
+  .lib-action-group {
+    justify-content: flex-end;
+  }
+}
+
+/* ==================== FOLDER PICKER MODAL ==================== */
+.cv-picker-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.cv-picker-box {
+  width: 100%;
+  max-width: 340px;
+  background: linear-gradient(180deg, #102a5c 0%, #090e1a 100%);
+  border: 1px solid #1e3a5f;
+  border-bottom: 3px solid #020617;
+  border-radius: 18px;
+  padding: 18px;
+  color: #f8fafc;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.cv-picker-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.cv-picker-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 240px;
+  overflow-y: auto;
+  margin-bottom: 14px;
+}
+
+.cv-picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid #1e3a5f;
+  color: #e2e8f0;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.cv-picker-item:hover {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.14);
+  color: #fff;
+}
+
+.cv-picker-item.current {
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #38bdf8;
+}
+
+.cv-picker-item small {
+  font-size: 10.5px;
+  opacity: 0.75;
+}
+
+.cv-picker-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.cv-picker-footer button {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.08s ease, border-color 0.15s ease;
+}
+
+#cv_pickNew {
+  background: linear-gradient(180deg, #38bdf8 0%, #0284c7 100%);
+  color: #fff;
+  border: 1px solid #7dd3fc;
+  border-bottom: 3px solid #075985;
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.35);
+}
+
+#cv_pickCancel {
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  color: #cbd5e1;
+  border: 1px solid #334155;
+  border-bottom: 3px solid #020617;
+}
+
+#cv_pickCancel:hover {
+  border-color: #64748b;
+  color: #fff;
+}
+
+.cv-picker-footer button:active {
+  transform: translateY(2px);
+  border-bottom-width: 1px;
+}
+
+/* ==================== CLEAN STUDIO PANEL OVERRIDE ==================== */
+@media (min-width: 900px) {
+  /* Lepas bingkai luar yang ngurung seluruh halaman */
+  #libraryView,
+  #libraryView.card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+
+  /* Sidebar kiri jadi satu panel utuh yang clean */
+  .lib-sidebar {
+    background: rgba(11, 25, 44, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 18px;
+    padding: 16px;
+  }
+
+  .lib-sidebar .lib-side-card + .lib-side-card {
+    margin-top: 18px !important;
+    padding-top: 16px !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+    border-radius: 0 !important;
+  }
+
+  .lib-sidebar .lib-side-card + .lib-side-card {
+    margin-top: 18px !important;
+    padding-top: 16px !important;
+    border-top: 1px solid rgba(148, 163, 184, 0.14) !important;
+    border-radius: 0 !important;
+  }
+
+  /* Hilangkan garis dobel di dalam area tabel */
+  .lib-table-card .table-wrap {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    min-height: 380px;
+  }
+}
+
+@media (min-width: 900px) {
+  #libraryView,
+  #libraryView.card {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 16px 0 0 !important;
+  }
+}
+/* Samarkan border section luar biar se-clean ACE Studio */
+.lib-sidebar,
+.lib-topbar,
+.lib-table-card,
+#lib_search {
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+/* Samarkan border section luar saja, input search tetap asli */
+.lib-sidebar,
+.lib-topbar,
+.lib-table-card {
+  border-color: rgba(255, 255, 255, 0.05) !important;
+}
+.lib-topbar,
+.lib-topbar.card,
+.lib-topbar-card,
+.lib-main > .card:first-child {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+/* Lepas border kotak tiap grup di dalam sidebar biar jadi satu panel clean */
+.lib-sidebar .lib-side-card {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.lib-sidebar .lib-side-card + .lib-side-card {
+  margin-top: 20px !important;
+  padding-top: 18px !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.05) !important;
+  border-radius: 0 !important;
+}
+/* ==================== LIGHT THEME FIX ==================== */
+body:not(.theme-navy) .lib-sidebar {
+  background: rgba(241, 245, 249, 0.85) !important;
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+body:not(.theme-navy) .lib-sidebar .lib-side-card + .lib-side-card {
+  border-top-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+body:not(.theme-navy) .lib-side-title,
+body:not(.theme-navy) .lib-sync-meta {
+  color: #475569 !important;
+}
+
+/* Header tabel gradasi Cyan -> Gold versi Light (teks gelap) */
+body:not(.theme-navy) .lib-table thead tr {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 165, 233, 0.22) 0%,
+    rgba(56, 189, 248, 0.14) 50%,
+    rgba(212, 175, 55, 0.25) 100%
+  );
+  border-bottom: 1px solid rgba(180, 140, 20, 0.4);
+}
+
+body:not(.theme-navy) .lib-table thead th {
+  color: #0f172a !important;
+}
+
+/* Folder aktif di Light Mode */
+body:not(.theme-navy) .lib-folder-item.active {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 165, 233, 0.18) 0%,
+    rgba(212, 175, 55, 0.16) 100%
+  );
+  border-color: rgba(14, 165, 233, 0.35);
+  color: #0369a1;
+}
+
+/* Border tabel & garis baris di Light Mode */
+body:not(.theme-navy) .lib-table-card {
+  border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+body:not(.theme-navy) .lib-table tbody td {
+  border-top-color: rgba(15, 23, 42, 0.06);
+}
+/* Ikon CREATE & TOOLS warna gold ala ACE Studio */
+.lib-create-btn span {
+  color: #D4AF37;
+  font-size: 14px;
+}
+
+/* Di Light Theme agak digelapin dikit biar tetap kontras & jelas */
+body:not(.theme-navy) .lib-create-btn span {
+  color: #b48a14;
+}
+.lib-create-btn:hover span {
+  color: #f3d267;
+  text-shadow: 0 0 8px rgba(212, 175, 55, 0.45);
+}
