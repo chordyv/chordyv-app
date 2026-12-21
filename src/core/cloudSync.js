@@ -28,7 +28,7 @@ export function exportSongsToFile() {
 
   const payload = buildBackupPayload();
   if (payload.songCount === 0) {
-    cvToast('Library masih kosong, belum ada lagu untuk di-export.', 'error');
+    cvToast('Your library is empty. No songs to export.', 'error');
     return;
   }
 
@@ -201,7 +201,7 @@ export async function backupToGoogleDrive(clientId) {
   try {
     const payload = buildBackupPayload();
     if (payload.songCount === 0) {
-      cvToast('Library masih kosong, tidak ada yang di-backup.', 'error');
+      cvToast('Your library is empty. Nothing to back up.', 'error');
       return;
     }
 
