@@ -95,6 +95,76 @@ export function initBilling() {
     showUpgradeModal();
   });
 
+  // Inisialisasi Google Sign-In di menu kiri (#googleBtn)
+  const initGoogleAuth = () => {
+    const btnEl = document.getElementById('googleBtn');
+    const logoutBtn = document.getElementById('googleLogoutBtn');
+    if (!btnEl) return;
+
+    const updateAuthUI = () => {
+      const token = localStorage.getItem('cv_session_token');
+      const email = localStorage.getItem('cv_user_email');
+      if (token && email) {
+        btnEl.style.display = 'none';
+        if (logoutBtn) {
+          logoutBtn.style.display = '';
+          logoutBtn.textContent = `Sign out (${email})`;
+        }
+      } else {
+        btnEl.style.display = '';
+        if (logoutBtn) logoutBtn.style.display = 'none';
+      }
+    };
+
+    logoutBtn?.addEventListener('click', () => {
+      localStorage.removeItem('cv_session_token');
+      localStorage.removeItem('cv_user_email');
+      updateAuthUI();
+      cvToast('Signed out.', 'info');
+    });
+
+    const renderBtn = () => {
+      if (!window.google?.accounts?.id) {
+        setTimeout(renderBtn, 300);
+        return;
+      }
+      window.google.accounts.id.initialize({
+        client_id: '61933969611-cp1rdv7uouaessk4k0sl4luq0bosmktg.apps.googleusercontent.com',
+        callback: async (response) => {
+          try {
+            const resp = await fetch(`${API_BASE}/auth/google`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ credential: response.credential })
+            });
+            const data = await resp.json();
+            if (!resp.ok || !data.session_token) throw new Error(data.detail || 'Login gagal');
+
+            localStorage.setItem('cv_session_token', data.session_token);
+            localStorage.setItem('cv_user_email', data.email);
+            if (data.is_pro) activateProLicense({ orderId: 'MODAL_SYNC' });
+
+            updateAuthUI();
+            cvToast(`Signed in as ${data.email}`, 'success');
+          } catch (err) {
+            cvToast(err.message || 'Gagal Sign In Google.', 'error');
+          }
+        }
+      });
+      window.google.accounts.id.renderButton(btnEl, {
+        theme: 'filled_blue',
+        size: 'large',
+        width: 240,
+        text: 'signin_with'
+      });
+      updateAuthUI();
+    };
+
+    renderBtn();
+  };
+
+  initGoogleAuth();
+  
   window.addEventListener('cv:open-checkout', handleCheckout);
   window.addEventListener('cv:billing-changed', syncBillingUI);
   syncBillingUI();
