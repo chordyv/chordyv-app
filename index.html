@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0B1324" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ChordyV" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/ios-180x180.png" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <title>ChordyV — Web Studio</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script
+    src="https://app.midtrans.com/snap/snap.js"
+    data-client-key="Mid-client-ZY6s-uYgathTCrp3"
+    async
+  ></script>
+  <script type="module" crossorigin src="/assets/index-C2HGey8d.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-D0sCN5Xg.css">
+</head>
+<body>
+  <!-- HEADER UTAMA -->
+  <header id="cv_header">
+    <div class="head">
+      <div class="left">
+        <button id="cv_btnHamburger" class="ghost hamburger" aria-label="Menu" title="Menu">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <rect x="3" y="6" width="18" height="2" rx="1" />
+            <rect x="3" y="11" width="18" height="2" rx="1" />
+            <rect x="3" y="16" width="18" height="2" rx="1" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="center">
+        <span class="logo-chip">
+          <img src="/logochordyv.png" alt="ChordyV Logo" class="logo-img" />
+        </span>
+        <h1 id="titleBar">ChordyV — Library</h1>
+      </div>
+
+      <div class="right">
+        <button id="cv_btnSettings" class="ghost gear" title="Settings" aria-label="Settings">
+          <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M19.43 12.98c.04-.32.07-.65.07-.98s-.03-.66-.07-.98l2.11-1.65a.5.5 0 0 0 .12-.64l-2-3.46a.5.5 0 0 0-.61-.21l-2.49 1a7.028 7.028 0 0 0-1.7-.98l-.38-2.65A.5.5 0 0 0 14 2h-4a.5.5 0 0 0-.5.42l-.38 2.65c-.63.25-1.2.58-1.7.98l-2.49-1a.5.5 0 0 0-.61.21l-2 3.46a.5.5 0 0 0 .12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65a.5.5 0 0 0-.12.64l2 3.46c.14.24.43.34.7.23l2.49-1c.5.4 1.07.73 1.7.98l.38 2.65c.04.26.25.42.5.42h4c.25 0 .46-.16.5-.42l.38-2.65c.63-.25 1.2-.58 1.7-.98l2.49 1c.27.11.56.01.7-.23l2-3.46a.5.5 0 0 0-.12-.64l-2.11-1.65zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BACKDROP & DRAWERS -->
+  <div id="cv_backdrop" class="backdrop" hidden></div>
+
+  <aside id="cv_drawerLeft" class="drawer drawer-left" aria-label="Main menu" hidden>
+    <div class="drawer-head">
+      <div class="brand">
+        <span class="logo-chip"><img src="/logochordyv.png" alt="ChordyV" class="logo-img" /></span>
+        <b>ChordyV</b>
+      </div>
+      <button id="cv_closeLeft" class="ghost closex" aria-label="Close">✕</button>
+    </div>
+
+    <div class="account-box">
+      Welcome to ChordyV Web<br />
+      Your personal music library
+    </div>
+
+    <div id="googleBtn" style="margin-top: 12px;"></div>
+    <button id="googleLogoutBtn" class="ghost" style="display:none; width:100%; margin-top:8px;">Sign out</button>
+
+    <div class="drawer-sec">
+      <button id="cv_btnUpgrade" class="cv-grad" style="width:100%">✨ Upgrade to Pro</button>
+      <div class="help" id="cv_proStatus">Free User</div>
+    </div>
+
+    <div class="drawer-sec">
+      <details>
+        <summary class="about-summary">About</summary>
+        <div class="help" style="margin-top:8px">
+          <b>ChordyV Web</b> — chord bank & stage performance.<br />
+          Version <span>v2.0.0</span>
+          <div style="margin-top:12px; text-align:center;">
+            <a href="https://chordyv.com" target="_blank" rel="noopener noreferrer" class="link">chordyv.com</a>
+          </div>
+        </div>
+      </details>
+    </div>
+  </aside>
+
+  <aside id="cv_drawerRight" class="drawer drawer-right" aria-label="Settings" hidden>
+    <div class="drawer-head">
+      <b>Settings</b>
+      <button id="cv_closeRight" class="ghost closex" aria-label="Close">✕</button>
+    </div>
+
+    <div class="drawer-sec">
+      <label>Theme (Global)</label>
+      <div class="row">
+        <label><input type="radio" name="cv_theme" value="white" /> Light</label>
+        <label><input type="radio" name="cv_theme" value="navy" /> Navy Hardware</label>
+      </div>
+    </div>
+
+    <div class="drawer-sec">
+      <button id="cv_btnHelp" class="ghost">User Guide</button>
+    </div>
+
+    <div class="drawer-sec">
+      <label>Data Backup</label>
+      <div class="row" style="gap:8px">
+        <button id="cv_btnExport" class="ghost">Export JSON</button>
+        <button id="cv_btnImport" class="ghost">Import JSON</button>
+        <input id="cv_importFile" type="file" accept="application/json" style="display:none" />
+      </div>
+    </div>
+  </aside>
+
+  <!-- VIEWS -->
+  <main>
+    <div id="editorView" class="wrap view"></div>
+    <div id="libraryView" class="wrap view active"></div>
+    <div id="performanceView" class="wrap view"></div>
+  </main>
+
+  <!-- MODALS & TOAST -->
+  <div id="cv_toast" class="cv-toast" aria-live="polite"></div>
+
+  <div id="cv_modal" role="dialog" aria-hidden="true">
+    <div id="cv_modalBox" class="card">
+      <div id="cv_modalMsg"></div>
+      <input id="cv_modalInput" type="text" />
+      <div class="cv_modalRow">
+        <button id="cv_modalCancel" class="cv_modalBtn">Cancel</button>
+        <button id="cv_modalOk" class="cv_modalBtn cv_modalPrimary">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="cvFilterModal" class="cv-filter-modal hidden">
+    <div class="cv-filter-box">
+      <div class="cv-filter-head">
+        <span id="cvFilterTitle">SELECT</span>
+        <button type="button" class="cv-filter-x" id="cvFilterCloseX">✕</button>
+      </div>
+      <div id="cvFilterList"></div>
+      <div class="cv-filter-foot">
+        <button type="button" class="cv-filter-close" id="cvFilterDone">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENTRY POINT VITE -->
+</body>
+</html>
