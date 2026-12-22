@@ -309,7 +309,21 @@ export function initEditor() {
   });
 
   const applyIncoming = () => {
-    const incoming = localStorage.getItem('chordyv:incoming');
+    let incoming = localStorage.getItem('chordyv:incoming');
+
+    // Cek kiriman dari ace.chordyv.com lewat URL hash (#import=...)
+    const hash = window.location.hash;
+    if (!incoming && hash && hash.startsWith('#import=')) {
+      try {
+        const encoded = hash.slice('#import='.length);
+        incoming = decodeURIComponent(escape(atob(encoded)));
+        // Bersihkan hash di address bar biar nggak ke-import ulang saat refresh
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      } catch (err) {
+        console.error('Gagal decode chord dari ACE Studio:', err);
+      }
+    }
+
     if (!incoming) return;
     switchView('ed');
     setTimeout(() => {
@@ -323,4 +337,3 @@ export function initEditor() {
   };
   window.addEventListener('load', applyIncoming);
   window.addEventListener('pageshow', applyIncoming);
-}
