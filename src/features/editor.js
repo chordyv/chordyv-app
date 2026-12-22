@@ -317,7 +317,6 @@ export function initEditor() {
       try {
         const encoded = hash.slice('#import='.length);
         incoming = decodeURIComponent(escape(atob(encoded)));
-        // Bersihkan hash di address bar biar nggak ke-import ulang saat refresh
         history.replaceState(null, '', window.location.pathname + window.location.search);
       } catch (err) {
         console.error('Gagal decode chord dari ACE Studio:', err);
@@ -337,3 +336,4 @@ export function initEditor() {
   };
   window.addEventListener('load', applyIncoming);
   window.addEventListener('pageshow', applyIncoming);
+}
