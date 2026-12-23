@@ -42,16 +42,16 @@ export function initBilling() {
       '';
 
     if (!token) {
-      cvToast('Silakan Sign In dengan akun Google terlebih dahulu di menu kiri.', 'warning');
-      return;
-    }
+  cvToast('Please sign in with your Google account in the left menu first.', 'warning');
+  return;
+}
 
-    if (!window.snap) {
-      cvToast('Sistem pembayaran Midtrans belum siap. Silakan refresh halaman.', 'error');
-      return;
-    }
+if (!window.snap) {
+  cvToast('Midtrans payment system is not ready yet. Please refresh the page.', 'error');
+  return;
+}
 
-    cvToast('Menyiapkan pembayaran...', 'info');
+    cvToast('Preparing payment...', 'info');
 
     try {
       const resp = await fetch(`${API_BASE}/billing/create-transaction`, {
@@ -65,7 +65,7 @@ export function initBilling() {
 
       const data = await resp.json();
       if (!resp.ok || !data.snap_token) {
-        throw new Error(data.detail || 'Gagal membuat transaksi.');
+        throw new Error(data.detail || 'Failed to create transaction.');
       }
 
       window.snap.pay(data.snap_token, {
@@ -73,17 +73,17 @@ export function initBilling() {
           activateProLicense({ orderId: data.order_id });
         },
         onPending: () => {
-          cvToast('Menunggu pembayaran selesai. Setelah transfer berhasil, status Pro akan aktif.', 'info');
+          cvToast('Waiting for payment to complete. Pro status will be activated once the transfer is confirmed.', 'info');
         },
         onError: () => {
-          cvToast('Pembayaran gagal atau dibatalkan.', 'error');
+          cvToast('Payment failed or was canceled.', 'error');
         },
         onClose: () => {
-          // User menutup popup tanpa menyelesaikan pembayaran
+          // User closed the popup without completing payment
         }
       });
     } catch (err) {
-      cvToast(err.message || 'Gagal menghubungi server pembayaran.', 'error');
+      cvToast(err.message || 'Failed to contact the payment server.', 'error');
     }
   };
 
