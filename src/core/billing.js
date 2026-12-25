@@ -70,7 +70,7 @@ export function showUpgradeModal(reasonText = '') {
   overlay.id = 'cv_upgrade_modal';
   overlay.className = 'cv-picker-backdrop';
   overlay.style.cssText = `
-    background: rgba(4, 9, 20, 0.78);
+    background: rgba(7, 11, 20, 0.80);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
   `;
@@ -79,23 +79,22 @@ export function showUpgradeModal(reasonText = '') {
     <div
       class="cv-picker-box"
       style="
-        max-width: 425px;
+        max-width: 490px;
+        width: 100%;
         position: relative;
         overflow: hidden;
-        padding: 20px 20px 18px;
+        padding: 26px 26px 20px;
         border-radius: 16px;
-        border: 1px solid rgba(56, 189, 248, 0.35);
+        border: 1px solid rgba(251, 191, 36, 0.42);
         background:
-          radial-gradient(120% 80% at 50% -10%, rgba(56, 189, 248, 0.22) 0%, rgba(56, 189, 248, 0) 62%),
-          radial-gradient(90% 70% at 100% 100%, rgba(14, 165, 233, 0.10) 0%, transparent 60%),
-          linear-gradient(165deg, #101e38 0%, #091224 55%, #060c18 100%);
+          radial-gradient(110% 70% at 50% -15%, rgba(251, 191, 36, 0.10) 0%, rgba(251, 191, 36, 0) 60%),
+          #0e172a;
         box-shadow:
-          0 24px 54px rgba(0, 0, 0, 0.72),
-          0 0 0 1px rgba(15, 23, 42, 0.9),
-          inset 0 1px 0 rgba(255, 255, 255, 0.12);
+          0 24px 56px rgba(0, 0, 0, 0.72),
+          inset 0 1px 0 rgba(255, 255, 255, 0.08);
       "
     >
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
         <span style="
           display:inline-flex;
           align-items:center;
@@ -104,10 +103,10 @@ export function showUpgradeModal(reasonText = '') {
           border-radius:999px;
           font-size:10.5px;
           font-weight:800;
-          letter-spacing:.09em;
-          color:#7dd3fc;
-          background:rgba(56, 189, 248, 0.12);
-          border:1px solid rgba(56, 189, 248, 0.28);
+          letter-spacing:.08em;
+          color:#fcd34d;
+          background:rgba(251, 191, 36, 0.12);
+          border:1px solid rgba(251, 191, 36, 0.30);
           text-transform:uppercase;
         ">
           ✦ CHORDYV PRO • LIFETIME
@@ -116,63 +115,79 @@ export function showUpgradeModal(reasonText = '') {
           type="button"
           id="cv_upg_close"
           aria-label="Close"
-          style="width:28px;height:28px;border-radius:8px;border:1px solid rgba(148,163,184,0.22);background:rgba(15,23,42,0.7);color:#cbd5e1;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;"
+          style="width:28px;height:28px;border-radius:8px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#cbd5e1;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;"
         >✕</button>
       </div>
 
-      <div style="font-size:19px;font-weight:800;color:#f8fafc;line-height:1.3;margin-bottom:10px;letter-spacing:-0.01em;">
-        Unlock Full Studio Access — One-Time Payment
+      <div style="font-size:22px;font-weight:800;color:#ffffff;line-height:1.25;letter-spacing:-0.02em;">
+        Unlock Full Studio Access
+      </div>
+
+      <div style="display:flex;align-items:baseline;gap:8px;margin-top:8px;">
+        <span style="font-size:30px;font-weight:900;color:#ffffff;letter-spacing:-0.02em;">${PRO_PRICE_DISPLAY}</span>
+        <span style="font-size:13.5px;font-weight:600;color:#38bdf8;">/ Rp${PRO_PRICE_IDR.toLocaleString('id-ID')} One-Time</span>
+      </div>
+      <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">
+        One-time payment • Yours forever • No subscriptions
       </div>
 
       ${reasonText ? `
-        <div style="font-size:12.5px;color:#fde68a;background:linear-gradient(90deg, rgba(245,158,11,0.14), rgba(245,158,11,0.05));border:1px solid rgba(251,191,36,0.28);padding:8px 11px;border-radius:9px;margin-bottom:13px;line-height:1.45;">
+        <div style="font-size:12.5px;color:#fde68a;background:rgba(245,158,11,0.12);border:1px solid rgba(251,191,36,0.28);padding:9px 12px;border-radius:9px;margin-top:14px;line-height:1.45;">
           ${reasonText}
         </div>
       ` : ''}
 
-      <ul style="margin:0 0 15px 18px;padding:0;font-size:13px;color:#cbd5e1;line-height:1.65;">
-        <li><strong style="color:#f1f5f9;">Unlimited Editor Saves</strong> — Save and revise song charts with zero limits.</li>
-        <li><strong style="color:#f1f5f9;">JSON Export &amp; Import</strong> — Back up locally or share charts instantly with your band.</li>
-        <li><strong style="color:#f1f5f9;">Google Drive Cloud Sync</strong> — Sync your database straight to your Google Drive.</li>
+      <div style="height:1px;background:rgba(255,255,255,0.10);margin:18px 0;"></div>
+
+      <ul style="margin:0 0 22px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px;">
+        <li style="display:flex;align-items:flex-start;gap:10px;">
+          <span style="color:#fbbf24;font-weight:900;font-size:14px;line-height:1.3;">✓</span>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:#ffffff;line-height:1.3;">Unlimited Editor Saves</div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:1px;">Save and revise song charts with zero limits.</div>
+          </div>
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:10px;">
+          <span style="color:#fbbf24;font-weight:900;font-size:14px;line-height:1.3;">✓</span>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:#ffffff;line-height:1.3;">JSON Export &amp; Import</div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:1px;">Back up locally or share charts instantly with your band.</div>
+          </div>
+        </li>
+        <li style="display:flex;align-items:flex-start;gap:10px;">
+          <span style="color:#fbbf24;font-weight:900;font-size:14px;line-height:1.3;">✓</span>
+          <div>
+            <div style="font-size:13.5px;font-weight:700;color:#ffffff;line-height:1.3;">Google Drive Cloud Sync</div>
+            <div style="font-size:12px;color:#94a3b8;margin-top:1px;">Sync your database straight to your Google Drive.</div>
+          </div>
+        </li>
       </ul>
 
-      <div style="
-        background: linear-gradient(180deg, rgba(15, 28, 52, 0.85) 0%, rgba(8, 16, 32, 0.92) 100%);
-        border: 1px solid rgba(56, 189, 248, 0.24);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        border-radius: 12px;
-        padding: 12px 14px;
-        margin-bottom: 16px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      ">
-        <div>
-          <div style="font-size:11px;font-weight:700;color:#7dd3fc;text-transform:uppercase;letter-spacing:.05em;">Lifetime License</div>
-          <div style="font-size:11.5px;color:#94a3b8;margin-top:2px;">One-time payment • Yours forever</div>
-        </div>
-        <div style="font-size:26px;font-weight:900;color:#ffffff;letter-spacing:-0.02em;">
-          ${PRO_PRICE_DISPLAY}
-        </div>
-      </div>
-
-      <div style="display:flex;flex-direction:column;gap:9px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
         <button
           type="button"
           id="cv_upg_buy_dodo"
-          style="width:100%;padding:10px 16px;border-radius:10px;border:1px solid #38bdf8;background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);color:#061224;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(56,189,248,0.32), inset 0 1px 0 rgba(255,255,255,0.4);"
-        >Pay Worldwide (Card / Apple Pay / GPay) • ${PRO_PRICE_DISPLAY}</button>
+          style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:11px 12px;border-radius:11px;border:none;background:#0ea5e9;color:#061224;cursor:pointer;line-height:1.3;"
+        >
+          <span style="font-size:13px;font-weight:800;">Pay Worldwide • ${PRO_PRICE_DISPLAY}</span>
+          <span style="font-size:10.5px;font-weight:600;opacity:0.8;margin-top:2px;">Card / Apple Pay / GPay</span>
+        </button>
+
         <button
           type="button"
           id="cv_upg_buy_midtrans"
-          style="width:100%;padding:10px 16px;border-radius:10px;border:1px solid rgba(56,189,248,0.35);background:rgba(15,28,52,0.85);color:#e0f2fe;font-size:13px;font-weight:700;cursor:pointer;"
-        >Pay in Indonesia (QRIS / GoPay / VA) • Rp${PRO_PRICE_IDR.toLocaleString('id-ID')}</button>
-        <button
-          type="button"
-          id="cv_upg_later"
-          style="width:100%;padding:8px 14px;border-radius:9px;border:1px solid rgba(148,163,184,0.18);background:transparent;color:#94a3b8;font-size:12.5px;font-weight:600;cursor:pointer;"
-        >Maybe Later</button>
+          style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:11px 12px;border-radius:11px;border:none;background:#fbbf24;color:#061224;cursor:pointer;line-height:1.3;"
+        >
+          <span style="font-size:13px;font-weight:800;">Pay in Indonesia • Rp${PRO_PRICE_IDR.toLocaleString('id-ID')}</span>
+          <span style="font-size:10.5px;font-weight:600;opacity:0.8;margin-top:2px;">QRIS / GoPay / VA</span>
+        </button>
       </div>
+
+      <button
+        type="button"
+        id="cv_upg_later"
+        style="width:100%;margin-top:12px;padding:6px 12px;border:none;background:transparent;color:#64748b;font-size:12px;font-weight:600;cursor:pointer;"
+      >Maybe Later</button>
     </div>
   `;
 
