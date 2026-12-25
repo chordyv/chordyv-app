@@ -4,7 +4,7 @@ const PRO_KEY = 'cv_pro_license';
 const SAVE_COUNT_KEY = 'cv_free_save_count';
 export const MAX_FREE_SAVES = 5;
 export const PRO_PRICE_DISPLAY = '$3.99';
-export const PRO_PRICE_IDR = 65000;
+export const PRO_PRICE_IDR = 59000;
 
 export function isPro() {
   try {
@@ -156,17 +156,22 @@ export function showUpgradeModal(reasonText = '') {
         </div>
       </div>
 
-      <div style="display:flex;gap:10px;justify-content:flex-end;">
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <button
+          type="button"
+          id="cv_upg_buy_dodo"
+          style="width:100%;padding:10px 16px;border-radius:10px;border:1px solid #38bdf8;background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);color:#061224;font-size:13.5px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(56,189,248,0.32), inset 0 1px 0 rgba(255,255,255,0.4);"
+        >Pay Worldwide (Card / Apple Pay / GPay) • ${PRO_PRICE_DISPLAY}</button>
+        <button
+          type="button"
+          id="cv_upg_buy_midtrans"
+          style="width:100%;padding:10px 16px;border-radius:10px;border:1px solid rgba(56,189,248,0.35);background:rgba(15,28,52,0.85);color:#e0f2fe;font-size:13px;font-weight:700;cursor:pointer;"
+        >Pay in Indonesia (QRIS / GoPay / VA) • Rp${PRO_PRICE_IDR.toLocaleString('id-ID')}</button>
         <button
           type="button"
           id="cv_upg_later"
-          style="padding:9px 14px;border-radius:9px;border:1px solid rgba(148,163,184,0.25);background:rgba(15,23,42,0.75);color:#cbd5e1;font-size:13px;font-weight:700;cursor:pointer;"
+          style="width:100%;padding:8px 14px;border-radius:9px;border:1px solid rgba(148,163,184,0.18);background:transparent;color:#94a3b8;font-size:12.5px;font-weight:600;cursor:pointer;"
         >Maybe Later</button>
-        <button
-          type="button"
-          id="cv_upg_buy"
-          style="padding:9px 18px;border-radius:9px;border:1px solid #38bdf8;background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);color:#061224;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(56,189,248,0.32), inset 0 1px 0 rgba(255,255,255,0.4);"
-        >Unlock Pro • ${PRO_PRICE_DISPLAY}</button>
       </div>
     </div>
   `;
@@ -180,13 +185,17 @@ export function showUpgradeModal(reasonText = '') {
     if (e.target === overlay) close();
   });
 
-  overlay.querySelector('#cv_upg_buy')?.addEventListener('click', () => {
+  const openCheckout = (provider) => {
     close();
     window.dispatchEvent(new CustomEvent('cv:open-checkout', {
       detail: {
+        provider,
         amountIdr: PRO_PRICE_IDR,
         priceDisplay: PRO_PRICE_DISPLAY
       }
     }));
-  });
+  };
+
+  overlay.querySelector('#cv_upg_buy_dodo')?.addEventListener('click', () => openCheckout('dodo'));
+  overlay.querySelector('#cv_upg_buy_midtrans')?.addEventListener('click', () => openCheckout('midtrans'));
 }

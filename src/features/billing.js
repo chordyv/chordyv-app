@@ -34,7 +34,8 @@ export function initBilling() {
   };
 
   // Handler saat tombol "Unlock Pro" di modal diklik
-  const handleCheckout = async () => {
+  const handleCheckout = async (event) => {
+    const provider = event?.detail?.provider || 'midtrans';
     const token =
       localStorage.getItem('cv_session_token') ||
       localStorage.getItem('session_token') ||
@@ -42,14 +43,36 @@ export function initBilling() {
       '';
 
     if (!token) {
-  cvToast('Please sign in with your Google account in the left menu first.', 'warning');
-  return;
-}
+      cvToast('Please sign in with your Google account in the left menu first.', 'warning');
+      return;
+    }
 
-if (!window.snap) {
-  cvToast('Midtrans payment system is not ready yet. Please refresh the page.', 'error');
-  return;
-}
+    if (provider === 'dodo') {
+      cvToast('Redirecting to secure checkout...', 'info');
+      try {
+        const resp = await fetch(`${API_BASE}/billing/dodo/create-checkout`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({ package_id: 'web_pro' })
+        });
+        const data = await resp.json();
+        if (!resp.ok || !data.checkout_url) {
+          throw new Error(data.detail || 'Failed to create Dodo checkout.');
+        }
+        window.location.href = data.checkout_url;
+      } catch (err) {
+        cvToast(err.message || 'Failed to contact the payment server.', 'error');
+      }
+      return;
+    }
+
+    if (!window.snap) {
+      cvToast('Midtrans payment system is not ready yet. Please refresh the page.', 'error');
+      return;
+    }
 
     cvToast('Preparing payment...', 'info');
 
@@ -78,9 +101,7 @@ if (!window.snap) {
         onError: () => {
           cvToast('Payment failed or was canceled.', 'error');
         },
-        onClose: () => {
-          // User closed the popup without completing payment
-        }
+        onClose: () => {}
       });
     } catch (err) {
       cvToast(err.message || 'Failed to contact the payment server.', 'error');
@@ -167,7 +188,23 @@ if (!window.snap) {
 
   initGoogleAuth();
 
+  const syncProFromServer = async () => {
+    const token = localStorage.getItem('cv_session_token');
+    if (!token || isPro()) return;
+    try {
+      const resp = await fetch(`${API_BASE}/me`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      if (!resp.ok) return;
+      const data = await resp.json();
+      if (data.is_pro) {
+        activateProLicense({ orderId: 'MODAL_SYNC' });
+      }
+    } catch {}
+  };
+
   window.addEventListener('cv:open-checkout', handleCheckout);
   window.addEventListener('cv:billing-changed', syncBillingUI);
   syncBillingUI();
+  syncProFromServer();
 }
