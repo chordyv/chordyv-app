@@ -167,19 +167,19 @@ export function showUpgradeModal(reasonText = '') {
         <button
           type="button"
           id="cv_upg_buy_dodo"
-          style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:11px 12px;border-radius:11px;border:none;background:#0ea5e9;color:#061224;cursor:pointer;line-height:1.3;"
+          style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:11px 12px;border-radius:11px;border:1px solid rgba(125,211,252,0.55);background:linear-gradient(180deg,#38bdf8 0%,#0284c7 100%);color:#061224;cursor:pointer;line-height:1.3;box-shadow:0 8px 20px rgba(2,132,199,0.35), inset 0 1px 0 rgba(255,255,255,0.45);"
         >
-          <span style="font-size:13px;font-weight:800;">Pay Worldwide • ${PRO_PRICE_DISPLAY}</span>
-          <span style="font-size:10.5px;font-weight:600;opacity:0.8;margin-top:2px;">Card / Apple Pay / GPay</span>
+          <span style="font-size:12.5px;font-weight:800;white-space:nowrap;">Pay Worldwide • ${PRO_PRICE_DISPLAY}</span>
+          <span style="font-size:10.5px;font-weight:600;opacity:0.85;margin-top:2px;">Card / Apple Pay / GPay</span>
         </button>
 
         <button
           type="button"
           id="cv_upg_buy_midtrans"
-          style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:11px 12px;border-radius:11px;border:none;background:#fbbf24;color:#061224;cursor:pointer;line-height:1.3;"
+          style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:11px 12px;border-radius:11px;border:1px solid rgba(253,224,71,0.55);background:linear-gradient(180deg,#facc15 0%,#ca8a04 100%);color:#1c1302;cursor:pointer;line-height:1.3;box-shadow:0 8px 20px rgba(202,138,4,0.35), inset 0 1px 0 rgba(255,255,255,0.45);"
         >
-          <span style="font-size:13px;font-weight:800;">Pay in Indonesia • Rp${PRO_PRICE_IDR.toLocaleString('id-ID')}</span>
-          <span style="font-size:10.5px;font-weight:600;opacity:0.8;margin-top:2px;">QRIS / GoPay / VA</span>
+          <span style="font-size:12.5px;font-weight:800;white-space:nowrap;">Indonesia • Rp${PRO_PRICE_IDR.toLocaleString('id-ID')}</span>
+          <span style="font-size:10.5px;font-weight:600;opacity:0.85;margin-top:2px;">QRIS / GoPay / VA</span>
         </button>
       </div>
 
